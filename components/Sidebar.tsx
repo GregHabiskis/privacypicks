@@ -2,6 +2,16 @@ import { FC } from 'react';
 import { Icon } from './icons';
 import TableOfContents from './TableOfContents';
 import { ResourceCategory } from '@/types';
+import { Button } from '@/components/ui/button';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { Separator } from '@/components/ui/separator';
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetDescription,
+  SheetTitle,
+} from '@/components/ui/sheet';
 
 interface SidebarProps {
     data: ResourceCategory[];
@@ -17,30 +27,41 @@ const Sidebar: FC<SidebarProps> = ({ data, isOpen, toggleSidebar }) => {
   };
 
   return (
-    <>
-      <div
-        className={`fixed inset-0 z-30 bg-black/50 transition-opacity ${
-          isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
-        }`}
-        onClick={toggleSidebar}
-        aria-hidden="true"
-      />
-      <aside
-        className={`fixed top-16 right-0 bottom-0 z-40 w-72 max-w-[80vw] bg-white dark:bg-dark-card transform transition-transform duration-300 ease-in-out rounded-tl-2xl rounded-bl-2xl shadow-2xl ${
-          isOpen ? 'translate-x-0' : 'translate-x-full'
-        }`}
+    <Sheet
+      open={isOpen}
+      onOpenChange={(open) => {
+        if (!open && isOpen) {
+          toggleSidebar();
+        }
+      }}
+    >
+      <SheetContent
+        side="right"
+        showCloseButton={false}
+        className="w-80 max-w-[88vw] gap-0 rounded-l-2xl p-0 sm:max-w-sm"
       >
-        <div className="p-6 h-full overflow-y-auto hide-scrollbar">
-          <div className="flex justify-between items-center mb-4">
-            <h2 className="font-bold text-lg">Menu</h2>
-            <button onClick={toggleSidebar} className="p-1" aria-label="Close menu">
-              <Icon name="X" size={20} />
-            </button>
+        <SheetDescription className="sr-only">Site navigation and table of contents</SheetDescription>
+        <ScrollArea className="h-full">
+          <div className="p-5 sm:p-6">
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-sm">
+                  <Icon name="Shield" className="size-4" />
+                </span>
+                <SheetTitle className="text-lg font-bold tracking-tight">Menu</SheetTitle>
+              </div>
+              <SheetClose asChild>
+                <Button variant="ghost" size="icon-sm" className="shrink-0 rounded-full" aria-label="Close menu">
+                  <Icon name="X" size={20} />
+                </Button>
+              </SheetClose>
+            </div>
+            <Separator className="my-5" />
+            <TableOfContents data={data} onLinkClick={handleLinkClick} />
           </div>
-          <TableOfContents data={data} onLinkClick={handleLinkClick} />
-        </div>
-      </aside>
-    </>
+        </ScrollArea>
+      </SheetContent>
+    </Sheet>
   );
 };
 

@@ -1,5 +1,6 @@
 import { FC, useState, useEffect } from 'react';
 import { Icon } from './icons';
+import { Button } from '@/components/ui/button';
 
 const ScrollToTopButton: FC = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -31,15 +32,16 @@ const ScrollToTopButton: FC = () => {
   };
 
   return (
-    <button
+    <Button
       onClick={scrollToTop}
-      className={`fixed bottom-5 right-5 z-50 p-3 rounded-full bg-primary text-white shadow-lg hover:brightness-95 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary dark:focus:ring-offset-dark-bg transition-all duration-300 ease-in-out ${
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'
+      size="icon-lg"
+      className={`fixed right-4 bottom-4 z-40 size-11 rounded-full shadow-xl transition-all duration-300 ease-in-out focus-visible:ring-2 focus-visible:ring-ring/60 sm:right-6 sm:bottom-6 ${
+        isVisible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
       }`}
       aria-label="Scroll to top"
     >
       <Icon name="ChevronUp" size={24} />
-    </button>
+    </Button>
   );
 };
 

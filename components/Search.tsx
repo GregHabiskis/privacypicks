@@ -1,5 +1,9 @@
 import { FC, useMemo } from 'react';
 import { Icon } from './icons';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Separator } from '@/components/ui/separator';
 
 const customTagOrder = [
   'Open Source',
@@ -48,77 +52,77 @@ const Search: FC<SearchProps> = ({ allTags, selectedTags, onTagClick, searchTerm
   }, [allTags]);
 
   const sectionClasses = `
-  w-full bg-white dark:bg-dark-card rounded-[20px] shadow-lg
-  overflow-hidden transition-all duration-500 ease-in-out
+  gap-0 overflow-hidden rounded-2xl p-4 shadow-xl transition-all duration-500 ease-in-out sm:p-5
   ${isSearchVisible
-    ? 'max-h-[500px] p-5 opacity-100'
-    : 'max-h-0 p-0 opacity-0 border-none pointer-events-none'
+    ? 'max-h-[calc(100dvh-6rem)] overflow-y-auto opacity-100'
+    : 'pointer-events-none max-h-0 border-none p-0 opacity-0'
   }
   `;
 
   return (
-    <div className="fixed top-16 inset-x-0 z-30 pointer-events-none">
-    <div className="container mx-auto px-4 pointer-events-auto">
-    <section
+    <div className="pointer-events-none fixed inset-x-0 top-[4.5rem] z-30">
+    <div className="pointer-events-auto mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+    <Card
     id="search"
     className={sectionClasses}
     onClick={(e) => e.stopPropagation()}
     >
-    <div className="mb-5">
     <div className="relative">
-    <input
+    <Input
     type="text"
     value={searchTerm}
     onChange={(e) => onSearchChange(e.target.value)}
     placeholder="Search by name or description..."
-    className="w-full px-4 py-2 pl-10 bg-gray-100 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-[20px] focus:outline-none focus:ring-2 focus:ring-primary"
+    className="h-11 rounded-full bg-muted pr-4 pl-11 text-sm sm:text-base"
     />
-    <div className="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-    <Icon name="Search" className="w-5 h-5 text-gray-400" />
-    </div>
+    <div className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4">
+    <Icon name="Search" className="h-5 w-5 text-muted-foreground" />
     </div>
     </div>
 
-    <div className={selectedTags.length > 0 ? 'mb-4' : ''}>
-    <div className="flex flex-nowrap gap-2 overflow-x-auto scrollbar-on-hover">
+    <div className="scrollbar-on-hover mt-4 flex max-h-44 flex-wrap gap-1.5 overflow-y-auto pr-1 sm:max-h-40">
     {sortedTags.map(tag => {
       const isSelected = selectedTags.includes(tag);
       return (
-        <button
+        <Button
         key={tag}
+        type="button"
         onClick={() => onTagClick(tag)}
-        className={`flex-shrink-0 text-xs px-3 py-1 rounded-[20px] border transition-colors ${
-          isSelected
-          ? 'bg-primary text-white border-primary'
-          : 'bg-transparent text-gray-600 dark:text-gray-300 border-gray-300 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700'
-        }`}
+        variant={isSelected ? 'default' : 'outline'}
+        size="sm"
+        aria-pressed={isSelected}
+        className={`h-8 shrink-0 rounded-full px-3 text-xs ${isSelected ? '' : 'text-muted-foreground hover:text-accent-foreground'}`}
         >
         {tag}
-        </button>
+        </Button>
       );
     })}
     </div>
-    </div>
 
     {selectedTags.length > 0 && (
-      <div className="pt-4 border-t border-gray-200 dark:border-gray-700">
-      <h4 className="text-sm font-semibold text-gray-600 dark:text-gray-400 mb-2">Active Filters:</h4>
-      <div className="flex flex-wrap gap-2">
+      <div className="mt-4">
+      <Separator className="mb-3" />
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+      <h4 className="text-sm font-semibold text-muted-foreground">Active Filters:</h4>
+      <div className="flex flex-wrap gap-1.5">
       {selectedTags.map(tag => (
-        <button
+        <Button
         key={tag}
+        type="button"
+        size="sm"
         onClick={() => onTagClick(tag)}
-        className="flex items-center gap-1.5 text-xs px-3 py-1 rounded-[20px] bg-primary text-white hover:brightness-95 transition-colors"
+        className="h-7 gap-1.5 rounded-full px-2.5 text-xs"
         aria-label={`Remove ${tag} filter`}
         >
         <span>{tag}</span>
         <Icon name="X" size={14} />
-        </button>
+        </Button>
       ))}
       </div>
       </div>
+      </div>
     )}
-    </section>
+    </Card>
     </div>
     </div>
   );

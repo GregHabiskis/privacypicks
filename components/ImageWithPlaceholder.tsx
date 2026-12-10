@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Skeleton } from '@/components/ui/skeleton';
 
 interface ImageWithPlaceholderProps extends React.ImgHTMLAttributes<HTMLImageElement> {
   placeholderClassName?: string;
@@ -20,8 +21,8 @@ const ImageWithPlaceholder: React.FC<ImageWithPlaceholderProps> = ({
   return (
     <div className={`relative overflow-hidden ${wrapperClassName || ''}`}>
     {!isLoaded && (
-      <div
-      className={`absolute inset-0 bg-gray-200 dark:bg-gray-700 animate-pulse ${placeholderClassName || ''}`}
+      <Skeleton
+      className={`absolute inset-0 ${placeholderClassName || ''}`}
       />
     )}
     <img

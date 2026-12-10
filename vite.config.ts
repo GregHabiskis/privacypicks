@@ -1,6 +1,8 @@
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { defineConfig, loadEnv } from 'vite';
+import tailwindcss from '@tailwindcss/vite';
+import react from '@vitejs/plugin-react';
 
 // Get the directory name of the current module
 const __filename = fileURLToPath(import.meta.url);
@@ -24,7 +26,7 @@ export default defineConfig(({ mode }) => {
     },
 
     // List of Vite plugins to use
-    plugins: [],
+    plugins: [react(), tailwindcss()],
 
     // Define global constants to be replaced at build time.
     // This is used to expose environment variables to the client-side code.

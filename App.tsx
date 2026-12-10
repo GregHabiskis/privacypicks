@@ -8,6 +8,9 @@ import FloatingTocButton from './components/FloatingTocButton';
 import ScrollToTopButton from './components/ScrollToTopButton';
 import { RESOURCES_DATA } from './constants';
 import { Theme } from './types';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { Icon } from './components/icons';
 
 const App: FC = () => {
   const [theme, setTheme] = useState<Theme>('light');
@@ -110,9 +113,9 @@ const App: FC = () => {
 
 
   return (
-    <div className="bg-gray-50 dark:bg-dark-bg text-gray-900 dark:text-gray-100 min-h-screen font-sans">
-    <Navbar theme={theme} toggleTheme={toggleTheme} toggleSearch={toggleSearch} />
-    <div className="container mx-auto px-4 py-8">
+    <div className="min-h-screen bg-background font-sans text-foreground">
+    <Navbar theme={theme} toggleTheme={toggleTheme} toggleSearch={toggleSearch} isSearchVisible={isSearchVisible} />
+    <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
     <Sidebar data={RESOURCES_DATA} isOpen={isSidebarOpen} toggleSidebar={toggleSidebar} />
     <main className="min-w-0 relative">
     <Search
@@ -124,14 +127,37 @@ const App: FC = () => {
     onSearchChange={setSearchTerm}
     />
     <div onClick={closeSearch}>
-    {filteredResources.map((category) => (
+    {filteredResources.length > 0 ? filteredResources.map((category) => (
       <ResourceSection
       key={category.id}
       category={category}
       selectedTags={selectedTags}
       onTagClick={handleTagClick}
       />
-    ))}
+    )) : (
+      <Card className="rounded-2xl border-dashed py-0 shadow-none">
+        <CardContent className="flex flex-col items-center px-6 py-12 text-center">
+          <span className="flex size-12 items-center justify-center rounded-full bg-muted text-muted-foreground">
+            <Icon name="Search" className="size-5" />
+          </span>
+          <p className="mt-4 text-base font-bold text-foreground">No tools match your search</p>
+          <p className="mt-1 max-w-sm text-sm leading-relaxed text-muted-foreground">
+            Try a different search term, or clear the active filters to see everything again.
+          </p>
+          <Button
+            type="button"
+            className="mt-5 rounded-full"
+            onClick={(e) => {
+              e.stopPropagation();
+              setSearchTerm('');
+              setSelectedTags([]);
+            }}
+          >
+            Clear search &amp; filters
+          </Button>
+        </CardContent>
+      </Card>
+    )}
     </div>
     </main>
     </div>
