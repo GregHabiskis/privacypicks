@@ -22,7 +22,7 @@ const sortTags = (tags: string[]): string[] => {
     'Android': 20,
     'iOS': 21,
     'Windows': 22,
-    'MacOS': 23,
+    'Mac': 23,
     'Linux': 24,
     'Google Chrome': 25,
     'Firefox': 26,
@@ -194,6 +194,8 @@ const ResourceSection: FC<ResourceSectionProps> = ({ category, selectedTags, onT
 
                     const iconSrc = getOptimizedIconUrl(link.customIcon, link.name, 55);
 
+                    const remaining = sortTags(link.tags).length - 3;
+
                     return (
                         <Card
                           key={link.imgId}
@@ -228,9 +230,6 @@ const ResourceSection: FC<ResourceSectionProps> = ({ category, selectedTags, onT
                                         <span className="text-lg font-bold leading-snug transition-colors group-hover/name:text-primary sm:text-xl">
                                             {link.name}
                                         </span>
-                                        {link.recommended && (
-                                          <Icon name="Star" className="mt-1 size-4 shrink-0 fill-amber-400 text-amber-400" />
-                                        )}
                                     </a>
                                     <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
                                         {link.recommended && (
@@ -264,7 +263,7 @@ const ResourceSection: FC<ResourceSectionProps> = ({ category, selectedTags, onT
                             <div className="mt-5">
                               <Separator />
                               <div className="flex flex-wrap gap-1.5 pt-3.5">
-                                  {sortTags(link.tags).map((tag) => {
+                                  {sortTags(link.tags).slice(0, 3).map((tag) => {
                                   const isSelected = selectedTags.includes(tag);
                                   return (
                                       <Button
@@ -280,6 +279,9 @@ const ResourceSection: FC<ResourceSectionProps> = ({ category, selectedTags, onT
                                       </Button>
                                   )
                                   })}
+                                  {remaining > 0 && (
+                                    <Badge variant="secondary" className="h-6 rounded-full bg-accent px-2.5 text-[11px] font-medium text-accent-foreground">+{remaining} more</Badge>
+                                  )}
                                </div>
                             </div>
                           </CardContent>

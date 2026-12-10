@@ -12,7 +12,7 @@ const customTagOrder = [
 'Android',
 'iOS',
 'Windows',
-'MacOS',
+'Mac',
 'Linux',
 'Google Chrome',
 'Firefox',
