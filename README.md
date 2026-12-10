@@ -2,6 +2,8 @@
 
 This project was created using Google AI Studio, built with React, TypeScript, and Vite.
 
+![Preview](preview.png)
+
 ## Development Setup
 
 ### Prerequisites
