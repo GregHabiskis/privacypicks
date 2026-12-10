@@ -1,4 +1,4 @@
-import { FC } from 'react';
+import { FC, useState } from 'react';
 import { Icon } from './icons';
 import { ResourceCategory, SourceType } from '@/types';
 import ImageWithPlaceholder from './ImageWithPlaceholder';
@@ -74,6 +74,19 @@ interface ResourceSectionProps {
 }
 
 const ResourceSection: FC<ResourceSectionProps> = ({ category, selectedTags, onTagClick }) => {
+  const [expandedTagCards, setExpandedTagCards] = useState<ReadonlySet<number>>(new Set());
+  const toggleTagsExpanded = (imgId: number) => {
+    setExpandedTagCards((prev) => {
+      const next = new Set(prev);
+      if (next.has(imgId)) {
+        next.delete(imgId);
+      } else {
+        next.add(imgId);
+      }
+      return next;
+    });
+  };
+
   const getOptimizedIconUrl = (url?: string, name?: string, size: number = 55) => {
       if (!url) {
           return `https://api.dicebear.com/8.x/shapes/svg?seed=${encodeURIComponent(name || 'default-seed')}`;
@@ -194,7 +207,10 @@ const ResourceSection: FC<ResourceSectionProps> = ({ category, selectedTags, onT
 
                     const iconSrc = getOptimizedIconUrl(link.customIcon, link.name, 55);
 
-                    const remaining = sortTags(link.tags).length - 3;
+                    const sortedTags = sortTags(link.tags);
+                    const isTagsExpanded = expandedTagCards.has(link.imgId);
+                    const remaining = sortedTags.length - 3;
+                    const visibleTags = isTagsExpanded ? sortedTags : sortedTags.slice(0, 3);
 
                     return (
                         <Card
@@ -263,7 +279,7 @@ const ResourceSection: FC<ResourceSectionProps> = ({ category, selectedTags, onT
                             <div className="mt-5">
                               <Separator />
                               <div className="flex flex-wrap gap-1.5 pt-3.5">
-                                  {sortTags(link.tags).slice(0, 3).map((tag) => {
+                                  {visibleTags.map((tag) => {
                                   const isSelected = selectedTags.includes(tag);
                                   return (
                                       <Button
@@ -280,7 +296,17 @@ const ResourceSection: FC<ResourceSectionProps> = ({ category, selectedTags, onT
                                   )
                                   })}
                                   {remaining > 0 && (
-                                    <Badge variant="secondary" className="h-6 rounded-full bg-accent px-2.5 text-[11px] font-medium text-accent-foreground">+{remaining} more</Badge>
+                                    <Button
+                                      type="button"
+                                      size="xs"
+                                      variant="outline"
+                                      aria-expanded={isTagsExpanded}
+                                      aria-label={isTagsExpanded ? `Show fewer tags for ${link.name}` : `Show ${remaining} more tags for ${link.name}`}
+                                      onClick={() => toggleTagsExpanded(link.imgId)}
+                                      className="h-6 rounded-full border-2 border-dashed border-muted-foreground/50 bg-transparent px-2.5 text-[11px] font-medium text-muted-foreground shadow-none hover:border-primary hover:bg-transparent hover:text-primary"
+                                    >
+                                      {isTagsExpanded ? 'Show less' : `+${remaining} more`}
+                                    </Button>
                                   )}
                                </div>
                             </div>
