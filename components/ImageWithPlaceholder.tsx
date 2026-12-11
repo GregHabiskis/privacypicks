@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { memo, useState } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
 
 interface ImageWithPlaceholderProps extends React.ImgHTMLAttributes<HTMLImageElement> {
@@ -38,4 +38,4 @@ const ImageWithPlaceholder: React.FC<ImageWithPlaceholderProps> = ({
   );
 };
 
-export default ImageWithPlaceholder;
+export default memo(ImageWithPlaceholder);

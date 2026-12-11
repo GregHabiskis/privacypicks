@@ -1,10 +1,9 @@
-import React, { useState, useEffect, useMemo, FC } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, FC } from 'react';
 import Navbar from './components/Navbar';
-import Sidebar from './components/Sidebar';
+import TableOfContentsDrawer from './components/TableOfContentsDrawer';
 import ResourceSection from './components/ResourceSection';
 import Search from './components/Search';
 import Footer from './components/Footer';
-import FloatingTocButton from './components/FloatingTocButton';
 import ScrollToTopButton from './components/ScrollToTopButton';
 import { RESOURCES_DATA } from './constants';
 import { Theme } from './types';
@@ -14,7 +13,6 @@ import { Icon } from './components/icons';
 
 const App: FC = () => {
   const [theme, setTheme] = useState<Theme>('light');
-  const [isSidebarOpen, setIsSidebarOpen] = useState<boolean>(false);
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [isSearchVisible, setIsSearchVisible] = useState<boolean>(false);
@@ -40,23 +38,19 @@ const App: FC = () => {
     localStorage.setItem('theme', theme);
   }, [theme]);
 
-  const toggleTheme = () => {
-    setTheme(theme === 'light' ? 'dark' : 'light');
-  };
+  const toggleTheme = useCallback(() => {
+    setTheme(prev => (prev === 'light' ? 'dark' : 'light'));
+  }, []);
 
-  const toggleSidebar = () => {
-    setIsSidebarOpen(!isSidebarOpen);
-  };
-
-  const toggleSearch = () => {
+  const toggleSearch = useCallback(() => {
     setIsSearchVisible(prev => !prev);
-  };
+  }, []);
 
-  const closeSearch = () => {
+  const closeSearch = useCallback(() => {
     setIsSearchVisible(false);
-  };
+  }, []);
 
-  const handleTagClick = (tag: string) => {
+  const handleTagClick = useCallback((tag: string) => {
     setSelectedTags(prevTags => {
       if (prevTags.includes(tag)) {
         return prevTags.filter(t => t !== tag);
@@ -64,7 +58,7 @@ const App: FC = () => {
         return [...prevTags, tag];
       }
     });
-  };
+  }, []);
 
   const allTags = useMemo(() => {
     const tags = new Set<string>();
@@ -114,9 +108,9 @@ const App: FC = () => {
 
   return (
     <div className="min-h-screen bg-background font-sans text-foreground">
-    <Navbar theme={theme} toggleTheme={toggleTheme} toggleSearch={toggleSearch} isSearchVisible={isSearchVisible} />
+    <Navbar theme={theme} toggleTheme={toggleTheme} toggleSearch={toggleSearch} isSearchVisible={isSearchVisible} categories={RESOURCES_DATA} />
     <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-    <Sidebar data={RESOURCES_DATA} isOpen={isSidebarOpen} toggleSidebar={toggleSidebar} />
+    <TableOfContentsDrawer data={RESOURCES_DATA} />
     <main className="min-w-0 relative">
     <Search
     isSearchVisible={isSearchVisible}
@@ -162,7 +156,6 @@ const App: FC = () => {
     </main>
     </div>
     <Footer />
-    <FloatingTocButton toggleSidebar={toggleSidebar} isOpen={isSidebarOpen} />
     <ScrollToTopButton />
     </div>
   );

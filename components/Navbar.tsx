@@ -1,7 +1,7 @@
-import { FC } from 'react';
+import { FC, MouseEvent, memo } from 'react';
 import ThemeToggle from './ThemeToggle';
 import { Icon } from './icons';
-import { Theme } from '@/types';
+import { ResourceCategory, Theme } from '@/types';
 import { Button } from '@/components/ui/button';
 
 interface NavbarProps {
@@ -9,9 +9,18 @@ interface NavbarProps {
     toggleTheme: () => void;
     toggleSearch: () => void;
     isSearchVisible?: boolean;
+    categories: ResourceCategory[];
 }
 
-const Navbar: FC<NavbarProps> = ({ theme, toggleTheme, toggleSearch, isSearchVisible = false }) => {
+const Navbar: FC<NavbarProps> = ({ theme, toggleTheme, toggleSearch, isSearchVisible = false, categories }) => {
+  const handleCategoryClick = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
+    event.preventDefault();
+    if (isSearchVisible) {
+      toggleSearch();
+    }
+    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   return (
     <header className="sticky top-0 z-50 border-b bg-background/80 shadow-sm backdrop-blur-lg">
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
@@ -21,6 +30,25 @@ const Navbar: FC<NavbarProps> = ({ theme, toggleTheme, toggleSearch, isSearchVis
             </span>
             <h1 className="truncate text-lg font-bold tracking-tight sm:text-xl">Privacy Picks</h1>
         </div>
+        <nav aria-label="Categories" className="hidden min-w-0 flex-1 items-center justify-center gap-1 xl:flex">
+          {categories.map((category) => (
+            <Button
+              key={category.id}
+              asChild
+              variant="ghost"
+              size="sm"
+              className="rounded-full px-3 text-sm font-semibold text-foreground/80 hover:bg-accent hover:text-primary"
+            >
+              <a
+                href={`#${category.id}`}
+                onClick={(e) => handleCategoryClick(e, `#${category.id}`)}
+              >
+                <Icon name={category.icon} size={15} />
+                <span>{category.title}</span>
+              </a>
+            </Button>
+          ))}
+        </nav>
         <div className="flex shrink-0 items-center gap-2">
           <Button
             onClick={toggleSearch}
@@ -40,4 +68,4 @@ const Navbar: FC<NavbarProps> = ({ theme, toggleTheme, toggleSearch, isSearchVis
   );
 };
 
-export default Navbar;
+export default memo(Navbar);

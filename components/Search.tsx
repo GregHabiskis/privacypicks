@@ -1,4 +1,4 @@
-import { FC, useMemo } from 'react';
+import { FC, memo, useMemo } from 'react';
 import { Icon } from './icons';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -128,4 +128,4 @@ const Search: FC<SearchProps> = ({ allTags, selectedTags, onTagClick, searchTerm
   );
 };
 
-export default Search;
+export default memo(Search);

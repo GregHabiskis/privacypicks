@@ -1,4 +1,4 @@
-import { FC, useState } from 'react';
+import { FC, memo, useState } from 'react';
 import { Icon } from './icons';
 import { ResourceCategory, SourceType } from '@/types';
 import ImageWithPlaceholder from './ImageWithPlaceholder';
@@ -331,4 +331,4 @@ const ResourceSection: FC<ResourceSectionProps> = ({ category, selectedTags, onT
   );
 };
 
-export default ResourceSection;
+export default memo(ResourceSection);
